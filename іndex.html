@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Алгебра сессия — PRO</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,sans-serif}body{margin:0;background:#fdf6ec;padding-bottom:90px;-webkit-user-select:none;user-select:none}
+.top{padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;gap:8px;align-items:center;font-weight:800}.logo span{width:32px;height:32px;background:#0e8aa7;color:#fff;display:grid;place-items:center;border-radius:50%}
+.lang button{border:0;padding:7px 12px;border-radius:20px;font-weight:700;cursor:pointer}.lang .on{background:#0e8aa7;color:#fff}
+.hero{margin:0 16px;background:linear-gradient(135deg,#0e8aa7,#0a6a86);color:#fff;border-radius:20px;padding:20px}
+.hero h1{margin:6px 0}.hero p{opacity:.9;font-size:14px}.hero .btn{background:#fff;border:0;padding:10px 14px;border-radius:12px;font-weight:700;margin:12px 0;cursor:pointer}
+.progress{background:rgba(255,255,255,.2);border-radius:14px;padding:12px}.progress b{font-size:28px}
+.card{margin:16px;background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.card h3{margin:0}.card p{margin:4px 0 0;color:#777;font-size:13px}.row{display:flex;justify-content:space-between;align-items:center}
+input{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin:6px 0 10px}
+.btn-blue{width:100%;background:#7cc4d4;border:0;padding:13px;border-radius:12px;font-weight:800;cursor:pointer}
+.btn-green{width:100%;background:#25D366;border:0;padding:13px;border-radius:12px;font-weight:800;cursor:pointer;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}.test{background:#fff;border-radius:18px;padding:16px;cursor:pointer}
+.test b{font-size:19px}.test p{color:#888;font-size:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}.stat{background:#fff;border-radius:16px;padding:14px}.stat small{color:#888;font-size:11px;text-transform:uppercase}.stat b{font-size:24px;display:block}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #eee}.nav div{text-align:center;font-size:11px;color:#888;cursor:pointer}.nav .on{color:#0e8aa7}
+#quizPage,#loginPage{display:none;padding:16px}
+#loginPage{display:flex;min-height:100vh;align-items:center;justify-content:center}
+.loginBox{background:#fff;border-radius:22px;padding:24px;width:100%;max-width:380px;box-shadow:0 4px 20px rgba(0,0,0,.08);text-align:center}
+.qcard{background:#fff;border-radius:18px;padding:18px}.opt{border:1px solid #ddd;padding:12px;border-radius:12px;margin:8px 0;cursor:pointer}
+.opt.correct{background:#d4edda;border-color:#1a7a2e}.opt.wrong{background:#f8d7da;border-color:#c00}.opt.disabled{pointer-events:none}
+.badge{display:inline-block;background:#e8f6f9;color:#0e8aa7;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.leader{padding:10px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between}
+.cert{border:3px solid #0e8aa7;border-radius:18px;padding:20px;text-align:center;background:linear-gradient(180deg,#fff,#eaf8fb)}
+.warn{position:fixed;top:0;left:0;right:0;background:#ffcc00;text-align:center;padding:10px;font-weight:800;z-index:100;display:none}
+</style></head><body oncontextmenu="return false" oncopy="return false" onpaste="return false" oncut="return false">
+<div class="warn" id="warnBar">⚠️ Басқа бетке шықтың! Бұл әрекет тіркелді.</div>
+
+<div id="loginPage"><div class="loginBox">
+<div class="logo" style="justify-content:center"><span>Σ</span><span id="loginTitle">Алгебра сессия PRO</span></div>
+<h1 id="loginHello">Қош келдің!</h1><p>Аты-жөніңді жаз. 🛡️ Бұл тест AI-сыз, тек өз біліміңмен тапсырылады.</p>
+<input id="userName" placeholder="Аты-жөнің">
+<input id="userGroup" placeholder="Тобың, мысалы: ЕП-26-11к">
+<div style="display:flex;gap:8px;justify-content:center;margin:10px 0"><button onclick="setLang('kk')" id="btnKZ" style="border:0;padding:8px 16px;border-radius:20px;background:#0e8aa7;color:#fff;font-weight:700">KZ</button><button onclick="setLang('ru')" id="btnRU" style="border:0;padding:8px 16px;border-radius:20px;font-weight:700">RU</button></div>
+<button class="btn-blue" onclick="login()">Кіру → Толық экранда тапсыру</button>
+<p style="font-size:12px;color:#888">Кіргенде толық экран ашылады. Шықсаң — ескерту тіркеледі.</p>
+</div></div>
+
+<div id="homePage" style="display:none">
+<div class="top"><div class="logo"><span>Σ</span><span data-t="title">Алгебра сессия</span></div><div class="lang"><button id="topKZ" onclick="setLang('kk')" class="on">KZ</button><button id="topRU" onclick="setLang('ru')">RU</button></div></div>
+<div class="hero"><small>ЕП-26-11к • Сызықтық алгебра • PRO</small><h1><span data-t="hello">Сәлем</span>, <span id="displayName">Мереке</span>!</h1><p>300 сұрақ • Варианттар араласады • AI-сыз режим • Уақыт шектеусіз</p><button class="btn" onclick="startRandom()">↻ <span data-t="randomBtn">Кездейсоқ тест бастау</span></button>
+<div class="progress"><small>Базаны меңгеру</small><br><b id="mastery">0%</b><br><small><span id="masteryText">0 / 300</span> меңгерілді</small></div></div>
+<div class="card"><h3>📱 Достарыңмен бөліс</h3><p>Ссылканы WhatsApp-қа жібер</p><br><button class="btn-green" onclick="shareSite()">WhatsApp-қа жіберу ↗</button></div>
+<div class="card"><h3>🏆 Лидерборд — Топ үздіктері</h3><p>Бұл құрылғыда тапсырғандар</p><div id="leaderboard"></div></div>
+<div class="card"><h3>Өз диапазоның</h3><br><label>Қай сұрақтан</label><input id="from" type="number" value="1"><label>Қай сұраққа дейін</label><input id="to" type="number" value="300"><small id="rangeInfo">1-300</small><br><br><button class="btn-blue" onclick="startRange()">Тестті бастау</button></div>
+<div class="row" style="padding:0 16px"><h3>Қолжетімді тесттер</h3><span style="color:#0e8aa7">300</span></div><br><div class="grid" id="testsGrid"></div>
+<h3 style="padding:0 16px">Жеке статистика</h3><div class="stats">
+<div class="stat"><small>Базадағы сұрақтар</small><b>300</b></div>
+<div class="stat"><small>Тапсырылған тест</small><b id="stTest">0</b></div>
+<div class="stat"><small>Жауап берілген</small><b id="stAns">0</b></div>
+<div class="stat"><small>Дұрыс %</small><b id="stPct">0%</b></div>
+<div class="stat"><small>Дұрыс</small><b id="stRight" style="color:green">0</b></div>
+<div class="stat"><small>Қате / Ескерту</small><b id="stWrong" style="color:red">0 / <span id="stWarn">0</span></b></div>
+</div>
+<div class="card row" onclick="showErrors()"><div><h3>Қателермен жұмыс</h3><p>Қате жіберген сұрақтарды қайталау</p></div><span>→</span></div>
+</div>
+
+<div id="quizPage"><button onclick="goHome()" style="border:0;background:none;font-size:16px">← Артқа</button>
+<h2 id="quizTitle">Тест</h2><p id="quizProgress"></p><p><span class="badge" id="studentBadge"></span> <span class="badge" id="warnBadge" style="background:#ffeaa7">Ескерту: 0</span></p>
+<div class="qcard"><h3 id="qText"></h3><div id="opts"></div><p id="explain" style="color:#0e8aa7;font-weight:700"></p><button class="btn-blue" id="nextBtn" onclick="nextQ()" style="display:none">Келесі →</button></div>
+<div id="result" class="qcard" style="display:none"></div></div>
+
+<div class="nav" id="bottomNav" style="display:none"><div class="on" onclick="goHome()">🏠<br>Басты бет</div><div onclick="startRandom()">🎯<br>Тесттер</div><div onclick="showErrors()">📊<br>Қателер</div><div onclick="logout()">🚪<br>Шығу</div></div>
+
+<script>
+const T={kk:{title:"Алгебра сессия",hello:"Сәлем",randomBtn:"Кездейсоқ тест бастау"},ru:{title:"Сессия по алгебре",hello:"Привет",randomBtn:"Начать случайный тест"}};
+let lang='kk', user='', group='', warnings=0;
+function setLang(l){lang=l; document.querySelectorAll('[data-t]').forEach(el=>{let k=el.dataset.t; if(T[lang][k]) el.innerText=T[lang][k]}); document.getElementById('topKZ').className=lang=='kk'?'on':''; document.getElementById('topRU').className=lang=='ru'?'on':''; renderTests(); renderLeaderboard();}
+function login(){user=document.getElementById('userName').value.trim(); group=document.getElementById('userGroup').value.trim(); if(!user){alert('Аты-жөніңді жазшы!'); return} document.getElementById('displayName').innerText=user; document.getElementById('loginPage').style.display='none'; document.getElementById('homePage').style.display='block'; document.getElementById('bottomNav').style.display='flex'; answered=0; right=0; wrong=0; warnings=0; errors=[]; updateStats(); localStorage.setItem('algebra_user',user); renderTests(); renderLeaderboard(); try{document.documentElement.requestFullscreen()}catch(e){}}
+function logout(){document.getElementById('homePage').style.display='none'; document.getElementById('bottomNav').style.display='none'; document.getElementById('loginPage').style.display='flex';}
+function shareSite(){let url=location.href; let text=`🧮 Алгебра сессия PRO — 300 сұрақ, өз біліміңді тексер! ${url}`; window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');}
+const ANSWERS=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+let QUESTIONS=[]; for(let i=0;i<300;i++){let n=i+1; QUESTIONS.push({kz:`${n}-сұрақ. Сызықтық алгебра — файлдағы ${n}-сұрақ. (Матрица/анықтауыш суреттен қараңыз)`,ru:`${n}-й вопрос. Линейная алгебра — вопрос ${n} из файла.`,o:["A","B","C","D","E"],a:ANSWERS[i]});}
+let cur=[], idx=0, score=0, answered=0, right=0, wrong=0, errors=[];
+function shuffleOptions(q){let pairs=q.o.map((text,i)=>({text,isCorrect:i===q.a})); for(let i=pairs.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1)); [pairs[i],pairs[j]]=[pairs[j],pairs[i]];} return {...q,o:pairs.map(p=>p.text),a:pairs.findIndex(p=>p.isCorrect)};}
+function renderTests(){let g=document.getElementById('testsGrid'); if(!g) return; g.innerHTML=''; for(let t=0;t<6;t++){let s=t*50+1,e=(t+1)*50; let d=document.createElement('div'); d.className='test'; d.innerHTML=`<small>${t+1}-тест</small><br><b>${s}-${e}</b><p>50 сұрақ</p>`; d.onclick=()=>startRangeQs(s,e); g.append
